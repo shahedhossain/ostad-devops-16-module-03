@@ -28,7 +28,6 @@ By the end of this assignment, you should be able to:
   ```bash
   git clone git@github.com:shahedhossain/ostad-devops-16-module-03.git
   git branch       -M main
-  git push -uf origin main
   ```
 
 - Add exactly three project files to the repository. GitHub configuration files required for this assignment are additional and do not count toward the three project files.
@@ -58,6 +57,27 @@ By the end of this assignment, you should be able to:
   TXT
   ```
 
+  ```bash
+  cat << TXT | tee ./.gitignore >/dev/null
+  # idea
+  .idea
+  *.iws
+  *.iml
+  *.ipr
+  
+  # logs
+  *.log
+  
+  # build
+  target/
+  build/
+  dist/
+  
+  # vs code
+  .vscode
+  TXT
+  ```
+
 ### Step 2: Follow Conventional Commits
 
 Use the Conventional Commits format for all commits you create during this assignment.
@@ -69,18 +89,28 @@ Requirements:
 - Follow the same convention for both the initial project commits and subsequent changes.
 
   ```bash
-  git add ./project-file-01.txt
+  git add project-file-01.txt
   git commit -m 'feature-01| Implemented'
   ```
 
   ```bash
-  git add ./project-file-02.txt
+  git add project-file-02.txt
   git commit -m 'feature-02| Implemented'
   ```
 
   ```bash
-  git add ./project-file-03.txt
+  git add project-file-03.txt
   git commit -m 'feature-03| Implemented'
+  ```
+
+  ```bash
+  git add .gitignore
+  git commit -m 'git ignore added'
+  ```
+
+  ```bash
+  git add README.md
+  git commit -m 'readme added'
   ```
 
   ```bash
@@ -110,8 +140,7 @@ Create a new branch from main.
 - Do not commit the feature changes directly to main.
 
   ```bash
-  git clone git@github.com:shahedhossain/ostad-devops-16-module-03.git
-  git checkout            main
+  git checkout    main
   git checkout -b feature-04-implement-project-feature-04
   ```
 
@@ -121,6 +150,12 @@ Create a new branch from main.
   project-file-04.txt content here
   project-file-04.txt content here
   TXT
+  ```
+
+  ```bash
+  git add project-file-04.txt
+  git commit -m 'feature-04| Implemented'
+  git push origin feature-04-implement-project-feature-04
   ```
 
 ### Step 6: Configure AI code review
