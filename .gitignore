@@ -1,0 +1,16 @@
+# idea
+.idea
+*.iws
+*.iml
+*.ipr
+
+# logs
+*.log
+
+# build
+target/
+build/
+dist/
+
+# vs code
+.vscode
